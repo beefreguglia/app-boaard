@@ -1,5 +1,5 @@
 import { ArchiveIcon, MessageCircleIcon, ThumbsUpIcon } from 'lucide-react';
-
+import { Button } from '@/components/button';
 import { Card } from '@/components/card';
 import { Section } from '@/components/section';
 
@@ -25,20 +25,14 @@ export default function Home() {
                 <Card.Title>Implementar cartão de credito</Card.Title>
               </Card.Header>
               <Card.Footer>
-                <button
-                  type="button"
-                  className="flex cursor-pointer items-center gap-2 rounded-lg bg-navy-600 px-2.5 py-1 text-navy-100"
-                >
+                <Button>
                   <ThumbsUpIcon className="size-3" />
                   <span className="text-sm">12</span>
-                </button>
-                <button
-                  type="button"
-                  className="flex cursor-pointer items-center gap-2 rounded-lg bg-navy-600 px-2.5 py-1 text-navy-100"
-                >
+                </Button>
+                <Button>
                   <MessageCircleIcon className="size-3" />
                   <span className="text-sm">6</span>
-                </button>
+                </Button>
               </Card.Footer>
             </Card.Root>
           </Section.Content>

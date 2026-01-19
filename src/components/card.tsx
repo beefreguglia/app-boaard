@@ -1,13 +1,16 @@
 import type { ComponentProps } from 'react';
 import { twMerge } from 'tailwind-merge';
 
-interface CardRootProps extends ComponentProps<'div'> {}
+interface CardRootProps extends ComponentProps<'a'> {}
 
 function CardRoot({ className, ...props }: CardRootProps) {
   return (
-    <div
+    <a
+      href="/"
       className={twMerge(
         'block space-y-4 rounded-lg border-[0.5px] border-navy-600 bg-navy-700 p-3',
+        'transition-colors duration-150 hover:border-navy-500 hover:bg-navy-600/50',
+        'outline-none focus-visible:ring-2 focus-visible:ring-navy-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950',
         className
       )}
       {...props}
