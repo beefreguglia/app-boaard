@@ -1,7 +1,19 @@
+'use client';
+
 import { LogInIcon, SearchIcon } from 'lucide-react';
+import { debounce, parseAsString, useQueryState } from 'nuqs';
+import type { ChangeEvent } from 'react';
 import { Input } from '@/components/input';
 
 export function Header() {
+  const [search, setSearch] = useQueryState('q', parseAsString.withDefault(''));
+
+  function handleSearchUpdate(event: ChangeEvent<HTMLInputElement>) {
+    setSearch(event.target.value, {
+      limitUrlUpdates: event.target.value !== '' ? debounce(500) : undefined,
+    });
+  }
+
   return (
     <header className="mx-auto flex w-full max-w-225 items-center justify-between">
       <div className="space-y-1">
@@ -19,6 +31,8 @@ export function Header() {
             type="text"
             placeholder="Search for features..."
             className="w-67.5 pl-8"
+            value={search}
+            onChange={(e) => handleSearchUpdate(e)}
           />
         </div>
 
