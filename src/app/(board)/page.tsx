@@ -1,13 +1,24 @@
 import { ArchiveIcon, MessageCircleIcon, ThumbsUpIcon } from 'lucide-react';
+import type { Metadata } from 'next';
+
 import { Button } from '@/components/button';
 import { Card } from '@/components/card';
 import { Section } from '@/components/section';
 
+export const generateMetadata = async (): Promise<Metadata> => {
+  // Requisições HTTP para mostrar algo no título
+  return {
+    title: 'board',
+  };
+};
+
 interface BoardProps {
-  searchParams: Promise<{ q: string }>;
+  searchParams: Promise<{ q?: string }>;
 }
 
-export default function Board({}: BoardProps) {
+export default async function Board({ searchParams }: BoardProps) {
+  const { q } = await searchParams;
+
   return (
     <main className="grid flex-1 grid-cols-4 items-stretch gap-5">
       <Section.Root>
