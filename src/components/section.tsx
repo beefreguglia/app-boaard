@@ -3,7 +3,7 @@ import { twMerge } from 'tailwind-merge';
 
 interface SectionRootProps extends ComponentProps<'div'> {}
 
-export function SectionRoot({ className, ...props }: SectionRootProps) {
+function SectionRoot({ className, ...props }: SectionRootProps) {
   return (
     <div
       className={twMerge(
@@ -17,7 +17,7 @@ export function SectionRoot({ className, ...props }: SectionRootProps) {
 
 interface SectionHeaderProps extends ComponentProps<'div'> {}
 
-export function SectionHeader({ className, ...props }: SectionHeaderProps) {
+function SectionHeader({ className, ...props }: SectionHeaderProps) {
   return (
     <div
       className={twMerge('flex items-center justify-between px-3', className)}
@@ -28,7 +28,7 @@ export function SectionHeader({ className, ...props }: SectionHeaderProps) {
 
 interface SectionTitleProps extends ComponentProps<'span'> {}
 
-export function SectionTitle({ className, ...props }: SectionTitleProps) {
+function SectionTitle({ className, ...props }: SectionTitleProps) {
   return (
     <span
       className={twMerge(
@@ -42,10 +42,7 @@ export function SectionTitle({ className, ...props }: SectionTitleProps) {
 
 interface SectionIssueCountProps extends ComponentProps<'span'> {}
 
-export function SectionIssueCount({
-  className,
-  ...props
-}: SectionIssueCountProps) {
+function SectionIssueCount({ className, ...props }: SectionIssueCountProps) {
   return (
     <span className={twMerge('text-navy-200 text-xs', className)} {...props} />
   );
@@ -53,7 +50,7 @@ export function SectionIssueCount({
 
 interface SectionContentProps extends ComponentProps<'div'> {}
 
-export function SectionContent({ className, ...props }: SectionContentProps) {
+function SectionContent({ className, ...props }: SectionContentProps) {
   return (
     <div
       className={twMerge(
