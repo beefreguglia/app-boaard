@@ -1,8 +1,11 @@
 'use client';
-import { SearchInput } from '@/app/(board)/header/search-input';
-import { UserButton } from '@/app/(board)/header/user-button';
+import type { ReactNode } from 'react';
 
-export function Header() {
+interface HeaderProps {
+  children?: ReactNode;
+}
+
+export function Header({ children }: HeaderProps) {
   return (
     <header className="mx-auto flex w-full max-w-225 items-center justify-between">
       <div className="space-y-1">
@@ -12,10 +15,7 @@ export function Header() {
         </p>
       </div>
 
-      <div className="flex items-center gap-4">
-        <SearchInput />
-        <UserButton />
-      </div>
+      <div className="flex items-center gap-4">{children}</div>
     </header>
   );
 }

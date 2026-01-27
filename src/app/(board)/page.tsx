@@ -6,11 +6,8 @@ import { Card } from '@/components/card';
 import { Section } from '@/components/section';
 import { listIssues } from '@/http/list-issues';
 
-export const generateMetadata = async (): Promise<Metadata> => {
-  // Requisições HTTP para mostrar algo no título
-  return {
-    title: 'board',
-  };
+export const metadata: Metadata = {
+  title: 'Board',
 };
 
 interface BoardProps {
@@ -20,7 +17,7 @@ interface BoardProps {
 export default async function Board({ searchParams }: BoardProps) {
   const { q } = await searchParams;
 
-  const issues = await listIssues();
+  const issues = await listIssues({ search: q });
 
   return (
     <main className="grid flex-1 grid-cols-4 items-stretch gap-5">
@@ -30,28 +27,39 @@ export default async function Board({ searchParams }: BoardProps) {
             <ArchiveIcon className="size-3" />
             Backlog
           </Section.Title>
+
           <Section.IssueCount>{issues.backlog.length}</Section.IssueCount>
         </Section.Header>
-        <Section.Content>
-          {issues.backlog.map((issue) => (
-            <Card.Root key={issue.id}>
-              <Card.Header>
-                <Card.Number>ISS-{issue.issueNumber}</Card.Number>
-                <Card.Title>{issue.title}</Card.Title>
-              </Card.Header>
-              <Card.Footer>
-                <Button>
-                  <ThumbsUpIcon className="size-3" />
-                  <span className="text-sm">12</span>
-                </Button>
 
-                <Button>
-                  <MessageCircleIcon className="size-3" />
-                  <span className="text-sm">6</span>
-                </Button>
-              </Card.Footer>
-            </Card.Root>
-          ))}
+        {/* Content */}
+        <Section.Content>
+          {issues.backlog.length === 0 ? (
+            <div className="flex items-center justify-center py-8 text-center">
+              <p className="text-navy-300 text-sm">
+                No issues matching your filters
+              </p>
+            </div>
+          ) : (
+            issues.backlog.map((issue) => (
+              <Card.Root href={`/issues/${issue.id}`} key={issue.id}>
+                <Card.Header>
+                  <Card.Number>ISS-{issue.issueNumber}</Card.Number>
+                  <Card.Title>{issue.title}</Card.Title>
+                </Card.Header>
+                <Card.Footer>
+                  <Button>
+                    <ThumbsUpIcon className="size-3" />
+                    <span className="text-sm">12</span>
+                  </Button>
+
+                  <Button>
+                    <MessageCircleIcon className="size-3" />
+                    <span className="text-sm">6</span>
+                  </Button>
+                </Card.Footer>
+              </Card.Root>
+            ))
+          )}
         </Section.Content>
       </Section.Root>
 
@@ -65,26 +73,35 @@ export default async function Board({ searchParams }: BoardProps) {
           <Section.IssueCount>{issues.todo.length}</Section.IssueCount>
         </Section.Header>
 
+        {/* Content */}
         <Section.Content>
-          {issues.todo.map((issue) => (
-            <Card.Root key={issue.id}>
-              <Card.Header>
-                <Card.Number>ISS-{issue.issueNumber}</Card.Number>
-                <Card.Title>{issue.title}</Card.Title>
-              </Card.Header>
-              <Card.Footer>
-                <Button>
-                  <ThumbsUpIcon className="size-3" />
-                  <span className="text-sm">12</span>
-                </Button>
+          {issues.todo.length === 0 ? (
+            <div className="flex items-center justify-center py-8 text-center">
+              <p className="text-navy-300 text-sm">
+                No issues matching your filters
+              </p>
+            </div>
+          ) : (
+            issues.todo.map((issue) => (
+              <Card.Root href={`/issues/${issue.id}`} key={issue.id}>
+                <Card.Header>
+                  <Card.Number>ISS-{issue.issueNumber}</Card.Number>
+                  <Card.Title>{issue.title}</Card.Title>
+                </Card.Header>
+                <Card.Footer>
+                  <Button>
+                    <ThumbsUpIcon className="size-3" />
+                    <span className="text-sm">12</span>
+                  </Button>
 
-                <Button>
-                  <MessageCircleIcon className="size-3" />
-                  <span className="text-sm">6</span>
-                </Button>
-              </Card.Footer>
-            </Card.Root>
-          ))}
+                  <Button>
+                    <MessageCircleIcon className="size-3" />
+                    <span className="text-sm">6</span>
+                  </Button>
+                </Card.Footer>
+              </Card.Root>
+            ))
+          )}
         </Section.Content>
       </Section.Root>
 
@@ -98,26 +115,35 @@ export default async function Board({ searchParams }: BoardProps) {
           <Section.IssueCount>{issues.in_progress.length}</Section.IssueCount>
         </Section.Header>
 
+        {/* Content */}
         <Section.Content>
-          {issues.in_progress.map((issue) => (
-            <Card.Root key={issue.id}>
-              <Card.Header>
-                <Card.Number>ISS-{issue.issueNumber}</Card.Number>
-                <Card.Title>{issue.title}</Card.Title>
-              </Card.Header>
-              <Card.Footer>
-                <Button>
-                  <ThumbsUpIcon className="size-3" />
-                  <span className="text-sm">12</span>
-                </Button>
+          {issues.in_progress.length === 0 ? (
+            <div className="flex items-center justify-center py-8 text-center">
+              <p className="text-navy-300 text-sm">
+                No issues matching your filters
+              </p>
+            </div>
+          ) : (
+            issues.in_progress.map((issue) => (
+              <Card.Root href={`/issues/${issue.id}`} key={issue.id}>
+                <Card.Header>
+                  <Card.Number>ISS-{issue.issueNumber}</Card.Number>
+                  <Card.Title>{issue.title}</Card.Title>
+                </Card.Header>
+                <Card.Footer>
+                  <Button>
+                    <ThumbsUpIcon className="size-3" />
+                    <span className="text-sm">12</span>
+                  </Button>
 
-                <Button>
-                  <MessageCircleIcon className="size-3" />
-                  <span className="text-sm">6</span>
-                </Button>
-              </Card.Footer>
-            </Card.Root>
-          ))}
+                  <Button>
+                    <MessageCircleIcon className="size-3" />
+                    <span className="text-sm">6</span>
+                  </Button>
+                </Card.Footer>
+              </Card.Root>
+            ))
+          )}
         </Section.Content>
       </Section.Root>
 
@@ -133,25 +159,33 @@ export default async function Board({ searchParams }: BoardProps) {
 
         {/* Content */}
         <Section.Content>
-          {issues.done.map((issue) => (
-            <Card.Root key={issue.id}>
-              <Card.Header>
-                <Card.Number>ISS-{issue.issueNumber}</Card.Number>
-                <Card.Title>{issue.title}</Card.Title>
-              </Card.Header>
-              <Card.Footer>
-                <Button>
-                  <ThumbsUpIcon className="size-3" />
-                  <span className="text-sm">12</span>
-                </Button>
+          {issues.done.length === 0 ? (
+            <div className="flex items-center justify-center py-8 text-center">
+              <p className="text-navy-300 text-sm">
+                No issues matching your filters
+              </p>
+            </div>
+          ) : (
+            issues.done.map((issue) => (
+              <Card.Root href={`/issues/${issue.id}`} key={issue.id}>
+                <Card.Header>
+                  <Card.Number>ISS-{issue.issueNumber}</Card.Number>
+                  <Card.Title>{issue.title}</Card.Title>
+                </Card.Header>
+                <Card.Footer>
+                  <Button>
+                    <ThumbsUpIcon className="size-3" />
+                    <span className="text-sm">12</span>
+                  </Button>
 
-                <Button>
-                  <MessageCircleIcon className="size-3" />
-                  <span className="text-sm">6</span>
-                </Button>
-              </Card.Footer>
-            </Card.Root>
-          ))}
+                  <Button>
+                    <MessageCircleIcon className="size-3" />
+                    <span className="text-sm">6</span>
+                  </Button>
+                </Card.Footer>
+              </Card.Root>
+            ))
+          )}
         </Section.Content>
       </Section.Root>
     </main>
