@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Button } from '@/components/button';
 import { getIssue } from '@/http/get-issue';
+import { IssueCommentsList } from './issue-comments-list';
 
 interface IssuePageProps {
   params: Promise<{ id: string }>;
@@ -64,6 +65,14 @@ export default async function Issues({ params }: IssuePageProps) {
       <div className="space-y-2">
         <h1 className="font-semibold text-2xl">{title}</h1>
         <p className="text-navy-100 text-sm leading-relaxed">{description}</p>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <span className="font-semibold">Comments</span>
+        <form />
+        <div className="mt-3">
+          <IssueCommentsList issueId={issueId} />
+        </div>
       </div>
     </main>
   );
