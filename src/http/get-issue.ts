@@ -1,5 +1,3 @@
-import { setTimeout } from 'node:timers/promises';
-
 import { IssueSchema } from '@/api/routes/get-issue';
 import { clientEnv } from '@/client-env';
 

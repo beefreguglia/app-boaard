@@ -1,4 +1,9 @@
-import { ArchiveIcon, MoveLeftIcon, ThumbsUpIcon } from 'lucide-react';
+import {
+  ArchiveIcon,
+  MessageCirclePlusIcon,
+  MoveLeftIcon,
+  ThumbsUpIcon,
+} from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
@@ -48,7 +53,7 @@ export default async function Issues({ params }: IssuePageProps) {
     <main className="mx-auto flex w-full max-w-225 flex-col gap-4 rounded-xl border-[0.5px] border-navy-500 bg-navy-800 p-6">
       <Link
         href="/"
-        className="flex items-center gap-2 text-navy-200 hover:text-navy-100"
+        className="flex w-fit items-center gap-2 rounded-md text-navy-200 hover:text-navy-100 outline-none focus-visible:ring-2 focus-visible:ring-navy-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950"
       >
         <MoveLeftIcon className="size-4" />
         <span className="text-xs">back to board</span>
@@ -72,7 +77,20 @@ export default async function Issues({ params }: IssuePageProps) {
 
       <div className="flex flex-col gap-2">
         <span className="font-semibold">Comments</span>
-        <form />
+
+        <form className="relative w-full">
+          <input
+            className="h-11 w-full bg-navy-900 pr-24 pl-2 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-navy-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950"
+            placeholder="Leave a comment..."
+          />
+          <button
+            className="-translate-y-1/2 absolute top-1/2 right-3 flex cursor-pointer items-center gap-2 text-indigo-400 text-xs hover:text-indigo-300 disabled:opacity-50"
+            type="submit"
+          >
+            Publish <MessageCirclePlusIcon className="size-3" />
+          </button>
+        </form>
+
         <div className="mt-3">
           <Suspense fallback={<IssueCommentsSkeleton />}>
             <IssueCommentsList issueId={issueId} />
