@@ -39,21 +39,13 @@ const statusLabels = {
 export default async function Issues({ params }: IssuePageProps) {
   const { id } = await params;
 
-  const {
-    comments,
-    createdAt,
-    description,
-    id: issueId,
-    issueNumber,
-    status,
-    title,
-  } = await getIssue({ id });
+  const { description, id: issueId, status, title } = await getIssue({ id });
 
   return (
     <main className="mx-auto flex w-full max-w-225 flex-col gap-4 rounded-xl border-[0.5px] border-navy-500 bg-navy-800 p-6">
       <Link
         href="/"
-        className="flex w-fit items-center gap-2 rounded-md text-navy-200 hover:text-navy-100 outline-none focus-visible:ring-2 focus-visible:ring-navy-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950"
+        className="flex w-fit items-center gap-2 rounded-md text-navy-200 outline-none hover:text-navy-100 focus-visible:ring-2 focus-visible:ring-navy-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950"
       >
         <MoveLeftIcon className="size-4" />
         <span className="text-xs">back to board</span>
@@ -66,7 +58,7 @@ export default async function Issues({ params }: IssuePageProps) {
         </span>
         <Button>
           <ThumbsUpIcon className="size-3" />
-          <span className="text-sm">12</span>
+          <span className="text-sm">12 </span>
         </Button>
       </div>
 
@@ -80,7 +72,7 @@ export default async function Issues({ params }: IssuePageProps) {
 
         <form className="relative w-full">
           <input
-            className="h-11 w-full bg-navy-900 pr-24 pl-2 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-navy-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950"
+            className="h-11 w-full rounded-md bg-navy-900 pr-24 pl-2 outline-none focus-visible:ring-2 focus-visible:ring-navy-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950"
             placeholder="Leave a comment..."
           />
           <button
