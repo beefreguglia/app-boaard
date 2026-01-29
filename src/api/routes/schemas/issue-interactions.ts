@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from 'zod';
 
 export const IssueInteractionSchema = z.object({
   issueId: z.string().uuid(),
@@ -9,3 +9,7 @@ export const IssueInteractionSchema = z.object({
 export const IssueInteractionsResponseSchema = z.object({
   interactions: z.array(IssueInteractionSchema),
 });
+
+export type IssueInteractionsResponse = z.infer<
+  typeof IssueInteractionsResponseSchema
+>;
