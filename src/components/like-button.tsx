@@ -79,7 +79,10 @@ export function LikeButton({
       className="data-[liked=true]:bg-indigo-600 data-[liked=true]:text-white data-[liked=true]:hover:bg-indigo-500"
       aria-label={liked ? 'Unlike' : 'Like'}
       disabled={isPending}
-      onClick={() => handleToggleLike()}
+      onClick={(event) => {
+        event.stopPropagation();
+        handleToggleLike();
+      }}
     >
       <ThumbsUpIcon className="size-3" />
       <span className="text-sm">{initialLikes}</span>
