@@ -1,3 +1,5 @@
+import { Suspense } from 'react';
+
 import { Header } from '@/components/header';
 import { SearchInput } from '@/components/header/search-input';
 import { UserButton } from '@/components/header/user-button';
@@ -10,7 +12,9 @@ export default function BoardLayout({
   return (
     <div className="mx-auto flex h-dvh w-full max-w-405 flex-col gap-8 p-10">
       <Header>
-        <SearchInput />
+        <Suspense>
+          <SearchInput />
+        </Suspense>
         <UserButton />
       </Header>
 
