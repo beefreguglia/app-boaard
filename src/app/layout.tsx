@@ -19,14 +19,19 @@ const interFont = Inter({
 
 export default function RootLayout({
   children,
+  modal,
 }: Readonly<{
   children: React.ReactNode;
+  modal: React.ReactNode;
 }>) {
   return (
     <html lang="en" className={interFont.className}>
       <body className="bg-navy-950 text-navy-50 antialiased">
         <NuqsAdapter>
-          <ReactQueryProvider>{children}</ReactQueryProvider>
+          <ReactQueryProvider>
+            {children}
+            {modal}
+          </ReactQueryProvider>
         </NuqsAdapter>
       </body>
     </html>
